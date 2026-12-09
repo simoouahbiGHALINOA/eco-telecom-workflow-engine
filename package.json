@@ -1,13 +1,16 @@
 {
-  "name": "eco-telecom-workflow-engine",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "check": "node --check src/server.mjs",
-    "test": "node --test",
-    "build": "node -e \"import('./src/server.mjs').catch(e=>{throw e})\"",
-    "start": "node src/server.mjs"
-  },
-  "devDependencies": {}
+    "name":  "eco-telecom-workflow-engine",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "check":  "node --check src/server.mjs",
+                    "test":  "node --test",
+                    "build":  "npm run lint \u0026\u0026 npm test",
+                    "start":  "node src/server.mjs",
+                    "lint":  "node --check src/server.mjs \u0026\u0026 node --check test/server.test.mjs"
+                },
+    "devDependencies":  {
+
+                        }
 }

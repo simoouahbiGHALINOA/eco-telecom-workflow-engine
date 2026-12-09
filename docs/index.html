@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Telecom circuit activation and maintenance workflows with dependency, approval, and exception controls.">
+  <title>ECO Telecom Workflow Engine</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--ink:#eef5ff;--muted:#a9bad0;--accent:#70b7ff;--line:#263752}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#173959 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:64px 24px 80px}h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.04;letter-spacing:-.05em;margin:.25em 0}h2{font-size:1.35rem;margin:0 0 12px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:700}.lede{max-width:700px;color:var(--muted);font-size:1.2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:36px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card p,li{color:var(--muted)}code{color:var(--accent)}a{color:var(--accent)}.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px}
+  </style>
+</head>
+<body><main>
+  <p class="eyebrow">ECO-SYS · telecom operations</p>
+  <h1>Operational workflows with real gates.</h1>
+  <p class="lede">Coordinate circuit activation and maintenance work with approval requirements, dependency-aware tasks, and explicit exception handling.</p>
+  <section class="grid" aria-label="Capabilities">
+    <article class="card"><h2>Circuits first</h2><p>Represent service endpoints, capacity, and operational state as validated circuit records.</p></article>
+    <article class="card"><h2>Approval before work</h2><p>Require distinct operator approvals before a workflow can enter an executable state.</p></article>
+    <article class="card"><h2>Dependencies and exceptions</h2><p>Run tasks only after prerequisites finish. Exceptions halt work until an explicit resolution is recorded.</p></article>
+  </section>
+  <section class="card"><h2>Quick start</h2><p>Run <code>npm ci && npm start</code> with Node.js 22. The service defaults to <code>127.0.0.1:4173</code>; start with <code>POST /circuits</code>, then create workflows and task dependencies.</p><p>Run <code>npm test</code> to exercise approvals, dependency gates, exceptions, and invalid graphs.</p></section>
+  <p class="links"><a href="architecture.md">Architecture</a><a href="https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine">Source on GitHub</a></p>
+</main></body></html>
