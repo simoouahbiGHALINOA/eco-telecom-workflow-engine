@@ -1,46 +1,57 @@
-# ECO Telecom Workflow Engine
+<div align="center">
 
-A small, persistent operations engine for telecom circuit activation and maintenance workflows. It models real work gates instead of storing generic status records: named tasks have dependencies, approval counts are enforced before execution, and exceptions suspend progress until an operator records a resolution.
+# eco-telecom-workflow-engine
 
-## Run and validate
+**ECO-SYS | Telecom Workflow Engine**
 
-Requires Node.js 22 or later. No runtime dependencies are required.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine/blob/main/LICENSE)
+[![Technology: Node.js](https://img.shields.io/badge/Technology-Node.js-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine)
 
-```sh
+</div>
+
+---
+
+## Overview
+
+**eco-telecom-workflow-engine** is the ECO-SYS project for workflow orchestration. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Node.js**.
+
+```powershell
 npm ci
-npm run lint
-npm test
 npm run build
-npm start
+npm test
 ```
 
-The API listens on `127.0.0.1:4173` by default. Set `PORT` to change the port and `ECO_DATA_DIR` to choose a data directory; otherwise the engine persists to `.data/telecom-workflow-engine.json`.
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-## Operations
+## ECO-SYS integration
 
-- `GET /health`
-- `GET /circuits`, `GET /circuits/{id}`, `POST /circuits`
-- `GET /workflows`, `GET /workflows/{id}`, `POST /workflows`
-- `POST /workflows/{id}/approvals`
-- `POST /workflows/{id}/tasks/{taskId}` to complete an eligible task
-- `POST /workflows/{id}/exceptions` and `POST /workflows/{id}/exceptions/resolve`
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-Example circuit:
+## License
 
-```json
-{"id":"metro-01","service":"Metro Ethernet","endpoints":["POP-A","POP-B"],"capacityMbps":10000,"state":"planned"}
-```
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-Example maintenance workflow (submit after creating its circuit):
+---
 
-```json
-{"id":"maint-01","type":"maintenance","circuitId":"metro-01","approvalsRequired":1,"tasks":[{"id":"notify","title":"Notify customer"},{"id":"work","title":"Perform maintenance","dependsOn":["notify"]}]}
-```
+<div align="center">
 
-A workflow remains `awaiting_approval` until the configured number of distinct approvers approves it. A task is completable only after approval and after all of its dependencies have completed. Dependency cycles and unknown task references are rejected. An unresolved exception blocks task work; resolving it resumes the workflow at its correct approval/dependency state. A rejected approval is recorded as an exception and can be superseded after explicit resolution.
+[Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-workflow-engine/blob/main/LICENSE)
 
-## Design and documentation
-
-See [architecture](docs/architecture.md) and the [project documentation page](docs/index.html). The `main` branch `/docs` Pages site contains these docs; `.github/workflows/pages.yml` publishes future documentation updates.
-
-This is a self-contained reference service, not a carrier-grade OSS/BSS or a substitute for production identity, authorization, operational change controls, or external network integrations.
+</div>
