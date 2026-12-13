@@ -57,13 +57,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🌿 🧭 🔁 ⚙️ 🧰 🥒 🐙 Telecom Workflow Engine
+## 🌿 Telecom Workflow Engine
 
-**About:** Telecom circuit activation and maintenance workflows with dependency-aware tasks, approval gates, exception resolution, and persistent operational records.
+**About 🧭:** Telecom circuit activation and maintenance workflows with dependency-aware tasks, approval 🔁 gates, exception resolution, and persistent operational records. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-workflow-engine/](https://simoouahbighalinoa.github.io/eco-telecom-workflow-engine/)
+⚙️ **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-workflow-engine/](https://simoouahbighalinoa.github.io/eco-telecom-workflow-engine/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🥒
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🐙 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
